@@ -1,4 +1,3 @@
-# IMK-UnramGO-PesanRuangBelajar
 # UnramGo – Prototipe Layanan Pemesanan Ruang Belajar
 
 Prototipe antarmuka (*interface*) sistem informasi **UnramGo**, aplikasi layanan kampus Universitas Mataram dengan fitur utama **pemesanan ruang belajar**. Proyek ini dibuat untuk **Tugas Kelompok Mata Kuliah Interaksi Manusia Komputer (IMK)**, Program Studi Teknik Informatika, Fakultas Teknik, Universitas Mataram.
@@ -7,7 +6,7 @@ Prototipe antarmuka (*interface*) sistem informasi **UnramGo**, aplikasi layanan
 
 ## Demo
 
-🔗 **[Buka prototipe]((https://muzakirmataho.github.io/IMK-UnramGO-PesanRuangBelajar/#beranda))**
+🔗 **[Buka prototipe](https://muzakirmataho.github.io/IMK-UnramGO-PesanRuangBelajar/#beranda)**
 
 Prototipe dirancang untuk layar ponsel, tetapi juga dapat dibuka di komputer.
 
