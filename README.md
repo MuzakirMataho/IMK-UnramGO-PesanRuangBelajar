@@ -16,7 +16,7 @@ Prototipe layanan pemesanan ruang belajar untuk mahasiswa **Universitas Mataram*
 
 <br>
 
-### [🚀 Buka Demo](ISI_LINK_GITHUB_PAGES_DI_SINI)
+### [🚀 Buka Demo](https://muzakirmataho.github.io/IMK-UnramGO-PesanRuangBelajar/#beranda)
 
 </div>
 
