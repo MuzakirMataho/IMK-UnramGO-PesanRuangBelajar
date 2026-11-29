@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UnramGo – Pesan Ruang Belajar</title>
+<style>
+:root{--bg:#f2f4f9;--card:#fff;--tx:#1c2340;--mu:#6b7490;--pr:#2f5be0;--prd:#1f3fa8;--on:#fff;--ln:#e3e7f0;--soft:#eef2fc;--ok:#1f7a4d;--okb:#e8f7ef;--er:#b3261e;--erb:#fdecea;--pu:#6a3fd6;--pub:#efeafd;--or:#b4601a;--orb:#fdf1e3;--sh:0 2px 10px #1c234012;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#182033;--tx:#e8ecf5;--mu:#9aa5bb;--pr:#7ea2ff;--prd:#2a3f86;--on:#0e1426;--ln:#2a344b;--soft:#222c45;--ok:#5fd08c;--okb:#173326;--er:#ff8a80;--erb:#3a1c1a;--pu:#b9a2ff;--pub:#2a2347;--or:#f0b676;--orb:#3a2b19;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#182033;--tx:#e8ecf5;--mu:#9aa5bb;--pr:#7ea2ff;--prd:#2a3f86;--on:#0e1426;--ln:#2a344b;--soft:#222c45;--ok:#5fd08c;--okb:#173326;--er:#ff8a80;--erb:#3a1c1a;--pu:#b9a2ff;--pub:#2a2347;--or:#f0b676;--orb:#3a2b19;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px}
+#app{height:100%;display:flex}
+#sb{width:260px;flex:none;background:var(--card);border-right:1px solid var(--ln);display:flex;flex-direction:column;overflow:auto;z-index:20;padding:10px 0}
+#sb .me{padding:12px 16px 14px;display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2f5be0,#5ab0f0);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+#sb small{display:block;color:var(--mu);font-size:12px}
+.grp{padding:14px 18px 4px;font-size:11px;letter-spacing:.08em;color:var(--mu)}
+#sb button.mi{display:block;width:calc(100% - 20px);margin:2px 10px;text-align:left;border:0;border-radius:12px;background:none;color:var(--tx);padding:10px 12px;font:inherit;cursor:pointer}
+#sb button.mi:hover{background:var(--soft)}#sb button.mi[aria-current="page"]{background:var(--soft);color:var(--pr);font-weight:700}
+.sem{margin-top:auto;padding:12px 16px}
+.sem button{display:flex;justify-content:space-between;width:100%;border:0;background:var(--soft);color:var(--tx);border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:13px;cursor:pointer}
+#mn{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{height:62px;flex:none;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 14px;position:relative}
+#bc{display:none}.brand{display:flex;align-items:center;gap:10px;flex:1}.brand b{display:block;font-size:16px}.brand small{color:var(--mu);font-size:13px}
+.lg{width:38px;height:38px;border-radius:50%;background:#f5d000;color:#7a1a12;border:2px solid #7a1a12;display:grid;place-items:center;font-weight:800}
+#hb{display:none;border:0;background:none;color:var(--tx);width:36px;height:36px;font-size:24px;cursor:pointer}
+.pf{border:0;background:none;padding:0;cursor:pointer}.pf .av{width:40px;height:40px}
+#dd{position:absolute;right:12px;top:56px;background:var(--card);border:1px solid var(--ln);border-radius:14px;min-width:200px;box-shadow:0 8px 24px #0002;display:none;z-index:30;overflow:hidden}
+#dd.on{display:block}#dd button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:12px 16px;font:inherit;cursor:pointer}#dd button:hover{background:var(--soft)}
+main{flex:1;overflow:auto;padding:16px 16px 90px;max-width:980px;width:100%;margin:0 auto}
+h2{font-size:22px;margin:2px 0 4px}p{margin:4px 0}.mu{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px;font-size:15px}
+.hero{padding:0;overflow:hidden;text-align:center}
+.ban{height:110px;background:linear-gradient(120deg,#223a94,#2f5be0 55%,#5ab0f0);position:relative;overflow:hidden}.ban:before{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:#ffffff22}.ban:after{content:"";position:absolute;left:-30px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:#ffffff1a}
+.avl{width:96px;height:96px;margin:-48px auto 8px;border-radius:50%;border:5px solid var(--card);background:linear-gradient(135deg,#e5543b,#f08a5d);color:#fff;font-size:38px;font-weight:700;display:grid;place-items:center;position:relative}
+.hero h1{font-size:21px;margin:0 12px 4px;letter-spacing:.01em}.meta{color:var(--mu);font-size:13px;padding:0 16px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 12px 4px}
+.pl{font-size:13px;border-radius:999px;padding:6px 14px;border:1.5px solid}.pl.g{background:var(--okb);color:var(--ok);border-color:#bfe8d0}.pl.b{background:var(--soft);color:var(--pr);border-color:#c9d6fb}
+.c{justify-content:center}
+.tabs{display:flex;border-top:1px solid var(--ln);margin-top:12px;overflow-x:auto}.tabs button{flex:1;border:0;border-bottom:3px solid transparent;background:none;color:var(--mu);padding:14px 10px;font:inherit;cursor:pointer;white-space:nowrap}.tabs button[aria-selected="true"]{color:var(--pr);border-bottom-color:var(--pr);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px;box-shadow:var(--sh)}
+.sr{display:flex;align-items:center;gap:10px}.big{font-size:26px;font-weight:700}.big small{font-size:15px;color:var(--mu);font-weight:500}
+.stat .lb{font-weight:600;margin-top:8px}.stat .hn{color:var(--mu);font-size:12px;margin-top:2px;line-height:1.35}
+.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;flex:none}.t-b{background:var(--soft)}.t-g{background:var(--okb)}.t-p{background:var(--pub)}.t-o{background:var(--orb)}.t-r{background:var(--erb)}
+.ring{position:relative;width:52px;height:52px;flex:none}.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700}
+.todo .item{align-items:flex-start;flex-wrap:wrap}.todo .tx{flex:1;min-width:160px}.todo .tx b{display:block}.todo .tile{width:44px;height:44px;font-size:18px}
+.cnt{background:var(--erb);color:var(--er);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}.hd .tx{flex:1}.hd b{font-size:17px;display:block}
+.btn,.chip{border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:14px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer;box-shadow:var(--sh)}
+.chip{padding:7px 14px;font-size:13px}
+.btn.p{background:var(--pr);color:var(--on);border-color:var(--pr)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip[aria-pressed="true"]{background:var(--pr);color:var(--on);border-color:var(--pr)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{display:flex;align-items:center;gap:10px;font-weight:700;margin:20px 0 8px;font-size:16px}
+.step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--pr);font-size:14px}
+.rc{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:18px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer;box-shadow:var(--sh)}
+.rc[aria-pressed="true"]{border-color:var(--pr);background:var(--soft)}
+.sl{border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:inherit;text-align:left;cursor:pointer}
+.sl small{display:block;color:var(--ok);margin-top:2px}.sl[disabled]{opacity:.55;cursor:not-allowed;background:var(--bg)}.sl[disabled] small{color:var(--er)}
+.sl[aria-pressed="true"]{border-color:var(--pr);background:var(--soft)}
+.tag{font-size:12px;background:var(--soft);color:var(--pr);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.err{color:var(--er);font-size:13px;margin:6px 0}.ok{color:var(--ok)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.item:last-child{border:0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{font-size:12px;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--mu)}.steps span.on{background:var(--pr);color:var(--on)}.steps span.dn{background:var(--okb);color:var(--ok)}
+.chk div{padding:3px 0;font-size:13px;color:var(--mu)}.chk .y{color:var(--ok)}
+.bar{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}.bar i.x{background:var(--er)}
+.stp{display:flex;align-items:center;gap:10px}.stp button{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+input[type=search]{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font:inherit}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);width:108px;height:108px;gap:1px;background:#fff;padding:4px;border-radius:8px}.qr i{background:#fff}.qr i.k{background:#111}
+.idc{background:linear-gradient(135deg,#223a94,#2f5be0);color:#fff;border-radius:22px;padding:18px;display:flex;justify-content:space-between;gap:12px;max-width:480px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0}.sw input{width:22px;height:22px;accent-color:var(--pr)}
+svg text{font:11px system-ui,sans-serif;fill:var(--tx)}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#2f5be0,#223a94);color:#fff;font-size:24px;box-shadow:0 6px 18px #2f5be066;cursor:pointer;z-index:12}
+#ov{display:none;position:fixed;inset:0;background:#0006;z-index:15}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#toast.on{opacity:1}
+@media (max-width:1099px){.two{grid-template-columns:minmax(0,1fr)}}.two>*{min-width:0}
+@media (max-width:899px){#hb{display:block}#sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0004}#sb.on{transform:none}#ov.on{display:block}main{padding:14px 12px 90px}}
+</style>
+</head>
+<body>
+<div id="app"><aside id="sb"></aside><div id="mn"><div id="top"><button id="hb" data-menu="1" aria-label="Buka menu">☰</button><div class="brand"><div class="lg">U</div><div><b>UnramGo</b><small>Universitas Mataram</small></div></div><span id="bc"></span><button class="pf" data-prof="1" aria-label="Menu akun"><div class="av">M</div></button><div id="dd"></div></div><main id="view" tabindex="-1"></main></div></div><button id="fab" data-go="bantuan" aria-label="Bantuan">💬</button><div id="ov" data-menu="0"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+var ROOMS=[{id:"p1",n:"Ruang Diskusi 1",loc:"Perpustakaan Pusat",cap:6,fas:"AC, papan tulis, colokan"},{id:"p2",n:"Ruang Diskusi 2",loc:"Perpustakaan Pusat",cap:4,fas:"AC, colokan"},{id:"t1",n:"Ruang Belajar A",loc:"Fakultas Teknik",cap:8,fas:"AC, proyektor, colokan"},{id:"t2",n:"Ruang Belajar B",loc:"Fakultas Teknik",cap:5,fas:"Kipas angin, colokan"},{id:"k1",n:"Ruang Kolaborasi",loc:"Gedung Kemahasiswaan",cap:10,fas:"AC, layar TV, papan tulis"}];
+var SLOTS=["08.00–10.00","10.00–12.00","13.00–15.00","15.00–17.00"],PUR=["Belajar kelompok","Diskusi tugas","Latihan presentasi"];
+var PINS=[{n:"Perpustakaan Pusat",x:80,y:60,d:"Buka Senin–Jumat. Ada 2 ruang diskusi."},{n:"Fakultas Teknik",x:235,y:55,d:"Ada 2 ruang belajar dan laboratorium."},{n:"Gedung Kemahasiswaan",x:160,y:120,d:"Ada 1 ruang kolaborasi."},{n:"Kantin",x:60,y:140,d:"Tempat makan dan istirahat."},{n:"Gerbang Utama",x:265,y:160,d:"Pintu masuk kampus."}];
+var $=function(s){return document.querySelector(s)};
+var bk=[],sel={room:null,date:null,slot:null,n:2,pur:""},pend=false,conf=null,flash=null,pin=null,cur="beranda";
+try{bk=JSON.parse(localStorage.getItem("ug")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("ug",JSON.stringify(bk))}catch(e){}}
+function toast(t){var e=$("#toast");e.textContent=t;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},2200)}
+function p2(n){return n<10?"0"+n:""+n}
+function key(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function pd(k){var a=k.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+function lbl(k){var d=pd(k);return DAYS[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}
+function dates(){var a=[],t=new Date();t.setHours(0,0,0,0);for(var i=0;i<7;i++){var d=new Date(t);d.setDate(t.getDate()+i);a.push(key(d))}return a}
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822509);h^=h>>>13;return (h>>>0)%1000}
+function RM(id){return ROOMS.filter(function(r){return r.id==id})[0]}
+function status(rid,dk,si){if(pd(dk).getDay()==0)return"Tutup";if(bk.some(function(b){return b.date==dk&&b.slot==si&&b.status!="Dibatalkan"&&b.status!="Selesai"&&b.room==rid}))return"Kamu";if(bk.some(function(b){return b.date==dk&&b.slot==si&&b.room!=rid&&(b.status=="Dipesan"||b.status=="Digunakan")}))return"Bentrok";return hs(rid+dk+si)%100<35?"Penuh":"Ada"}
+function active(){return bk.filter(function(b){return b.status=="Dipesan"||b.status=="Digunakan"})}
+function qr(code){var h=hs(code),s="";for(var i=0;i<81;i++){var r=Math.floor(i/9),c=i%9,corner=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3),on=corner?!(r%2==1&&c%2==1&&((r==1&&(c==1||c==7))||(r==7&&c==1))):hs(code+i)%100<48;s+=on?'<i class="k"></i>':"<i></i>"}return '<div class="qr" aria-label="Kode QR contoh">'+s+"</div>"}
+function badge(s){return '<span class="tag">'+s+"</span>"}
+var htab=0,q="",filt="Semua",rv=false,tfa=false,TT={beranda:"Beranda",pesan:"Pesan Ruang",pesanan:"Pesanan Saya",peta:"Peta Kampus",kartu:"Kartu Mahasiswa",akun:"Akun & Keamanan",bantuan:"Bantuan"};
+function hrs(){return bk.filter(function(b){return b.status=="Selesai"}).length*2}
+function freeToday(){var t=key(new Date()),f=0;ROOMS.forEach(function(r){SLOTS.forEach(function(x,i){if(status(r.id,t,i)=="Ada")f++})});return f}
+function roomList(){var l=ROOMS.filter(function(r){return(filt=="Semua"||r.loc==filt)&&(r.n+" "+r.loc).toLowerCase().indexOf(q.toLowerCase())>=0});if(!l.length)return '<div class="mu">Tidak ada ruang yang cocok. Ubah kata kunci atau filter.</div>';return l.map(function(x){return '<button class="rc" data-room="'+x.id+'" aria-pressed="'+(sel.room==x.id)+'"><b>'+x.n+'</b><span class="mu">'+x.loc+' · maks '+x.cap+' orang</span><span class="mu">'+x.fas+"</span></button>"}).join("")}
+function checks(r,over){var c=[[!!r,"Ruang dipilih"],[!!sel.date&&sel.slot!==null,"Tanggal dan jam dipilih"],[!!r&&!over,"Jumlah orang sesuai kapasitas"],[!!sel.pur,"Tujuan dipilih"],[active().length<2,"Maksimal 2 pesanan aktif (kamu: "+active().length+")"]];return '<div class="chk">'+c.map(function(x){return '<div class="'+(x[0]?"y":"")+'">'+(x[0]?"✓ ":"○ ")+x[1]+"</div>"}).join("")+"</div>"}
+function stepsBar(n){return '<div class="steps">'+["Syarat","Susun rencana","Tinjau & ajukan","Bukti"].map(function(x,i){return '<span class="'+(i+1==n?"on":i+1<n?"dn":"")+'">'+(i+1)+". "+x+"</span>"}).join("")+"</div>"}
+var V={
+beranda:function(){var ac=active(),f=freeToday(),tot=ROOMS.length*SLOTS.length,todo=[];
+ ac.forEach(function(b){if(b.status=="Dipesan")todo.push(["t-b","📍","Check-in "+RM(b.room).n,lbl(b.date)+" · "+SLOTS[b.slot],"Check-in",'data-ci="'+b.id+'"']);else todo.push(["t-g","✔️","Selesaikan penggunaan "+RM(b.room).n,"Tekan Selesai jika sudah keluar ruangan","Selesai",'data-done="'+b.id+'"'])});
+ if(!ac.length)todo.push(["t-b","📅","Belum ada pesanan ruang belajar","Pesan ruang untuk belajar kelompok","Pesan",'data-go="pesan"']);
+ if(!tfa)todo.push(["t-g","🛡️","Aktifkan verifikasi dua langkah","Lindungi akun dengan kode verifikasi","Atur",'data-go="akun"']);
+ function ring(p,c){var r=21,l=2*Math.PI*r;return '<div class="ring"><svg width="52" height="52"><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="6"/><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+l*p/100+' '+l+'"/></svg><span>'+Math.round(p)+'%</span></div>'}
+ var T=["Ringkasan","Pesanan aktif","Aturan"],body;
+ if(htab==0)body='<div class="stats"><div class="stat"><div class="sr">'+ring(f/tot*100,"var(--ok)")+'<div class="big">'+f+'<small>/'+tot+'</small></div></div><div class="lb">Sesi kosong hari ini</div><div class="hn">Sesi belajar yang masih bisa kamu pesan. 1 sesi = 2 jam.</div></div>'+
+  '<div class="stat"><div class="sr">'+ring(ac.length/2*100,"var(--pr)")+'<div class="big">'+ac.length+'<small>/2</small></div></div><div class="lb">Pesanan aktif</div><div class="hn">Pesanan yang belum selesai. Maksimal 2 sekaligus.</div></div>'+
+  '<div class="stat"><div class="sr"><div class="tile t-p">⏱️</div><div class="big">'+hrs()+'<small> jam</small></div></div><div class="lb">Jam belajar bulan ini</div><div class="hn">Dihitung dari pesanan yang sudah selesai.</div></div>'+
+  '<div class="stat"><div class="sr"><div class="tile '+(ac.length<2?"t-g":"t-r")+'">'+(ac.length<2?"✅":"⛔")+'</div><div class="big" style="font-size:20px">'+(ac.length<2?"Siap":"Penuh")+'</div></div><div class="lb">Status pemesanan</div><div class="hn">'+(ac.length<2?"Kamu bisa memesan ruang baru.":"Batas 2 pesanan tercapai. Selesaikan atau batalkan dulu.")+'</div></div></div>'+
+  '<div class="card todo"><div class="hd"><div class="tile t-r">🔔</div><div class="tx"><b>Perlu tindakan</b><span class="mu">Hal yang menunggu kamu</span></div><span class="cnt">'+todo.length+'</span></div>'+todo.map(function(x){return '<div class="item"><div class="tile '+x[0]+'">'+x[1]+'</div><div class="tx"><b>'+x[2]+'</b><span class="mu">'+x[3]+'</span></div><button class="btn" '+x[5]+'>'+x[4]+'</button></div>'}).join("")+'</div>';
+ else if(htab==1)body=ac.length?ac.map(function(b){var r=RM(b.room);return '<div class="card"><div class="hd"><div class="tile t-b">🏛️</div><div class="tx"><b>'+r.n+'</b><span class="mu">'+r.loc+'</span></div>'+badge(b.status)+'</div><div class="mu">'+lbl(b.date)+' · '+SLOTS[b.slot]+' · kode '+b.code+'</div><div class="row"><button class="btn" data-go="pesanan">Kelola pesanan</button></div></div>'}).join(""):'<div class="card"><div class="hd"><div class="tile t-b">📅</div><div class="tx"><b>Belum ada pesanan aktif</b><span class="mu">Pesan ruang untuk belajar bareng teman.</span></div></div><button class="btn p" data-go="pesan">Pesan Ruang</button></div>';
+ else body='<div class="card"><div class="hd"><div class="tile t-o">📋</div><div class="tx"><b>Aturan pemakaian</b><span class="mu">Agar ruang bisa dipakai adil</span></div></div><div class="item"><span>1 sesi berdurasi 2 jam</span></div><div class="item"><span>Maksimal 2 pesanan aktif sekaligus</span></div><div class="item"><span>Batalkan sebelum jam mulai agar sesi bisa dipakai teman lain</span></div><div class="item"><span>Lakukan check-in dengan QR saat tiba di ruangan</span></div></div>';
+ return '<div class="card hero"><div class="ban"></div><div class="avl">M</div><h1>MAHASISWA CONTOH</h1><div class="meta">NIM F1D0 2X XXX · S1 Teknik Informatika · Fakultas Teknik · Angkatan 2025</div><div class="pills"><span class="pl g">● Aktif</span><span class="pl b">Semester 3</span><span class="pl g">UKT lunas</span></div><div class="row c"><button class="btn p" data-go="pesan">Pesan Ruang</button><button class="btn" data-go="pesanan">Pesanan Saya</button></div><div class="tabs" role="tablist">'+T.map(function(x,i){return '<button role="tab" data-htab="'+i+'" aria-selected="'+(htab==i)+'">'+x+"</button>"}).join("")+'</div></div>'+body},
+pesan:function(){var r=sel.room?RM(sel.room):null,over=r&&sel.n>r.cap,miss=!(r&&sel.date&&sel.slot!==null&&sel.pur)||over||active().length>=2,L,R;
+ L='<div class="st"><span class="step">1</span>Pilih ruang</div><input type="search" id="qs" placeholder="Cari ruang atau lokasi…" value="'+q+'" aria-label="Cari ruang"><div class="row">'+["Semua","Perpustakaan Pusat","Fakultas Teknik","Gedung Kemahasiswaan"].map(function(x){return '<button class="chip" data-filt="'+x+'" aria-pressed="'+(filt==x)+'">'+x+"</button>"}).join("")+'</div><div id="cat">'+roomList()+'</div><div class="st"><span class="step">2</span>Pilih tanggal</div><div class="seg">'+dates().map(function(k){var d=pd(k);return '<button class="chip" data-date="'+k+'" aria-pressed="'+(sel.date==k)+'">'+DAYS[d.getDay()].slice(0,3)+" "+d.getDate()+" "+MON[d.getMonth()]+"</button>"}).join("")+'</div><div class="st"><span class="step">3</span>Pilih jam</div>';
+ if(!r||!sel.date)L+='<div class="mu">Pilih ruang dan tanggal terlebih dahulu.</div>';else if(pd(sel.date).getDay()==0)L+='<div class="err">Ruang tutup pada hari Minggu. Pilih tanggal lain.</div>';
+ else L+='<div class="grid">'+SLOTS.map(function(x,i){var st=status(r.id,sel.date,i);return '<button class="sl" data-slot="'+i+'" aria-pressed="'+(sel.slot===i)+'" '+(st!="Ada"?"disabled":"")+'>'+x+'<small>'+(st=="Ada"?"Tersedia":st=="Penuh"?"Penuh":st=="Kamu"?"Sudah kamu pesan":"Bentrok dengan pesananmu")+"</small></button>"}).join("")+"</div>";
+ if(rv&&!miss){R='<div class="card"><h3>Tinjau pesanan</h3><b>'+r.n+'</b><div class="mu">'+r.loc+'<br>'+lbl(sel.date)+' · '+SLOTS[sel.slot]+'<br>'+sel.n+' orang · '+sel.pur+'</div><div class="row"><button class="btn p" data-book="1" '+(pend?"disabled":"")+'>'+(pend?"Memproses pesanan…":"Ajukan pesanan")+'</button><button class="btn" data-edit="1">Ubah</button></div></div>'}
+ else R='<div class="card"><h3>Rencana pemesanan</h3>'+(r?'<b>'+r.n+'</b><div class="mu">'+r.loc+"</div>":'<span class="mu">Belum memilih ruang</span>')+'<div class="mu">'+(sel.date?lbl(sel.date):"Tanggal belum dipilih")+(sel.slot!==null?" · "+SLOTS[sel.slot]:"")+'</div><div class="st">Jumlah orang</div><div class="stp"><button data-n="-1" aria-label="Kurangi">−</button><b>'+sel.n+(r?" / "+r.cap:"")+'</b><button data-n="1" aria-label="Tambah">+</button></div>'+(r?'<div class="bar"><i class="'+(over?"x":"")+'" style="width:'+Math.min(100,sel.n/r.cap*100)+'%"></i></div>':"")+(over?'<div class="err">Melebihi kapasitas. Kurangi jumlah orang atau pilih ruang lain.</div>':"")+'<div class="st">Tujuan</div><div class="row">'+PUR.map(function(x){return '<button class="chip" data-pur="'+x+'" aria-pressed="'+(sel.pur==x)+'">'+x+"</button>"}).join("")+'</div>'+checks(r,over)+'<div class="row"><button class="btn p" data-rv="1" '+(miss?"disabled":"")+'>Tinjau & ajukan</button><button class="btn" data-clear="1">Kosongkan</button></div></div>';
+ return '<h2>Pesan Ruang Belajar</h2><p class="mu">Susun rencana pemesanan seperti keranjang: pilih ruang, tanggal, dan jam, lalu tinjau dan ajukan.</p>'+stepsBar(rv&&!miss?3:(sel.room||sel.date)?2:1)+'<div class="two"><div>'+L+'</div><div>'+R+'</div></div>'},
+peta:function(){var h='<h2>Peta Kampus</h2><p class="mu">Ketuk lokasi untuk melihat info.</p><div class="two"><div class="card"><svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Peta kampus sederhana"><rect width="320" height="190" rx="10" fill="var(--soft)"/><path d="M10 100H310M160 10V180" stroke="var(--ln)" stroke-width="10" fill="none"/>'+PINS.map(function(p,i){return '<g data-pin="'+i+'" style="cursor:pointer"><circle cx="'+p.x+'" cy="'+p.y+'" r="11" fill="'+(pin===i?"var(--pr)":"var(--ac)")+'"/><text x="'+p.x+'" y="'+(p.y+4)+'" text-anchor="middle" style="fill:#fff">'+(i+1)+"</text></g>"}).join("")+'</svg></div><div><div class="row">'+PINS.map(function(p,i){return '<button class="chip" data-pin="'+i+'" aria-pressed="'+(pin===i)+'">'+(i+1)+". "+p.n+"</button>"}).join("")+"</div>";
+ if(pin!==null){var p=PINS[pin],rs=ROOMS.filter(function(r){return r.loc==p.n});h+='<div class="card"><b>'+p.n+'</b><p class="mu">'+p.d+"</p>"+(rs.length?'<button class="btn p" data-room="'+rs[0].id+'" data-fromp="1">Pesan ruang di sini</button>':"")+"</div>"}return h+"</div></div>"},
+pesanan:function(){var h='<h2>Pesanan Saya</h2>';
+ if(flash){var f=bk.filter(function(b){return b.id==flash})[0];if(f)h+=stepsBar(4).replace('class="on"','class="dn"')+'<div class="card" style="border-color:var(--ok)"><b class="ok">Pesanan berhasil diajukan</b><p class="mu">Bukti pemesanan. Tunjukkan kode saat check-in:</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+qr(f.code)+'<div><b style="font-size:20px">'+f.code+'</b><div class="mu">'+RM(f.room).n+'<br>'+lbl(f.date)+'<br>'+SLOTS[f.slot]+"</div></div></div></div>"}
+ if(!bk.length)return h+'<div class="card mu">Belum ada pesanan.</div><button class="btn p" data-go="pesan">Pesan Ruang</button>';
+ return h+bk.slice().reverse().map(function(b){var r=RM(b.room),a="";
+  if(b.status=="Dipesan")a=conf==b.id?'<span class="err">Batalkan pesanan ini?</span> <button class="chip" data-cyes="'+b.id+'">Ya, batalkan</button><button class="chip" data-cno="1">Tidak</button>':'<button class="chip" data-ci="'+b.id+'">Check-in (simulasi QR)</button><button class="chip" data-cancel="'+b.id+'">Batalkan</button>';
+  else if(b.status=="Digunakan")a='<button class="chip" data-done="'+b.id+'">Selesai menggunakan</button>';else a='<button class="chip" data-again="'+b.id+'">Pesan lagi</button>';
+  return '<div class="card"><div class="item" style="border:0;padding:0"><b>'+r.n+'</b>'+badge(b.status)+'</div><div class="mu">'+r.loc+' · '+lbl(b.date)+' · '+SLOTS[b.slot]+'</div><div class="mu">'+b.n+' orang · '+b.pur+' · kode '+b.code+'</div><div class="row">'+a+"</div></div>"}).join("")},
+kartu:function(){return '<h2>Kartu Mahasiswa</h2><div class="idc"><div><small>KARTU MAHASISWA DIGITAL</small><div style="font-size:18px;font-weight:700;margin:6px 0">Mahasiswa Contoh</div><div>NIM: F1D0 2X XXX</div><div>Teknik Informatika</div><div style="margin-top:8px;font-size:12px;opacity:.8">Universitas Mataram</div></div>'+qr("NIMCONTOH")+'</div>'},
+akun:function(){return '<h2>Akun & Keamanan</h2><div class="card"><h3>Verifikasi dua langkah</h3><label class="sw"><span>Aktifkan verifikasi dua langkah</span><input type="checkbox" data-tfa="1" '+(tfa?"checked":"")+'></label></div><div class="card"><h3>Data demo</h3><p class="mu">Hapus semua pesanan contoh untuk mengulang demo.</p><button class="btn" data-reset="1">Reset data demo</button></div>'},
+bantuan:function(){return '<h2>Bantuan</h2><div class="card"><h3>Cara memesan ruang</h3><div class="mu">1. Buka Pesan Ruang.<br>2. Pilih ruang, tanggal, dan jam yang tersedia.<br>3. Isi jumlah orang dan tujuan, lalu Tinjau & ajukan.<br>4. Simpan kode, lakukan check-in saat tiba.</div></div><div class="card"><h3>Kendala?</h3><p class="mu">Hubungi helpdesk kampus (contoh, tidak aktif pada prototipe).</p></div>'}};
+var NAVG=[["AKADEMIK",["beranda","pesan","pesanan","peta"]],["DOKUMEN",["kartu"]],["AKUN",["akun","bantuan"]]];
+function draw(){var m=$("#view"),y=m.scrollTop;m.innerHTML=V[cur]();m.scrollTop=y;
+ $("#bc").innerHTML="Mahasiswa › <b>"+TT[cur]+"</b>";var ac=active();
+ $("#sb").innerHTML='<div class="me"><div class="av">M</div><div><b>Mahasiswa Contoh</b><small>F1D0 2X XXX · Teknik Informatika</small></div></div>'+NAVG.map(function(g){return '<div class="grp">'+g[0]+"</div>"+g[1].map(function(k){return '<button class="mi" data-go="'+k+'"'+(k==cur?' aria-current="page"':"")+">"+TT[k]+"</button>"}).join("")}).join("")+'<div class="sem"><div class="grp" style="padding:0 0 4px">SEMESTER INI</div><button data-go="pesanan"><span>Pesanan aktif</span><b>'+ac.length+'</b></button><button data-go="pesan"><span>Slot kosong hari ini</span><b>'+freeToday()+'</b></button></div>';
+ $("#dd").innerHTML='<button data-go="beranda">Beranda</button><button data-go="akun">Akun & Keamanan</button><button data-go="bantuan">Bantuan</button>'}
+function menu(on){$("#sb").className=on?"on":"";$("#ov").className=on?"on":"";$("#dd").className=""}
+function go(v){if(!V[v])v="beranda";cur=v;if(v!="pesan")rv=false;if(location.hash!="#"+v)history.replaceState(null,"","#"+v);menu(false);draw();$("#view").scrollTop=0}
+function book(){var r=RM(sel.room);if(status(r.id,sel.date,sel.slot)!="Ada"){toast("Slot sudah tidak tersedia");sel.slot=null;rv=false;draw();return}pend=true;draw();
+ setTimeout(function(){var id=Date.now(),code="UG-"+(1000+hs(""+id)%9000);bk.push({id:id,code:code,room:sel.room,date:sel.date,slot:sel.slot,n:sel.n,pur:sel.pur,status:"Dipesan"});save();pend=false;rv=false;flash=id;sel={room:null,date:null,slot:null,n:2,pur:""};go("pesanan")},1000)}
+function setS(id,s,msg){bk.forEach(function(b){if(b.id==id)b.status=s});save();conf=null;flash=null;toast(msg);draw()}
+document.addEventListener("input",function(e){if(e.target.id=="qs"){q=e.target.value;$("#cat").innerHTML=roomList()}});
+document.addEventListener("change",function(e){if(e.target.dataset.tfa){tfa=e.target.checked;toast(tfa?"Verifikasi dua langkah aktif":"Verifikasi dua langkah nonaktif");draw()}});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-go],[data-room],[data-date],[data-slot],[data-n],[data-pur],[data-book],[data-pin],[data-ci],[data-cancel],[data-cyes],[data-cno],[data-done],[data-again],[data-reset],[data-menu],[data-htab],[data-prof],[data-filt],[data-rv],[data-edit],[data-clear]");
+ if(!t){$("#dd").className="";return}if(t.disabled)return;var d=t.dataset;
+ if(d.menu!==undefined)menu(d.menu=="1");
+ else if(d.htab!==undefined){htab=+d.htab;draw()}
+ else if(d.prof!==undefined){var o=$("#dd").className=="on";$("#dd").className=o?"":"on"}
+ else if(d.go){flash=null;go(d.go)}
+ else if(d.filt){filt=d.filt;draw()}
+ else if(d.room){sel.room=d.room;sel.slot=null;rv=false;if(d.fromp)go("pesan");else{if(sel.n>RM(d.room).cap)sel.n=RM(d.room).cap;draw()}}
+ else if(d.date){sel.date=d.date;sel.slot=null;rv=false;draw()}
+ else if(d.slot!==undefined){sel.slot=+d.slot;draw()}
+ else if(d.n){sel.n=Math.max(1,Math.min(20,sel.n+ +d.n));draw()}
+ else if(d.pur){sel.pur=d.pur;draw()}
+ else if(d.rv){rv=true;draw()}
+ else if(d.edit){rv=false;draw()}
+ else if(d.clear){sel={room:null,date:null,slot:null,n:2,pur:""};rv=false;draw()}
+ else if(d.book)book()
+ else if(d.pin!==undefined){pin=+d.pin;draw()}
+ else if(d.ci)setS(+d.ci,"Digunakan","Check-in berhasil. Selamat belajar!")
+ else if(d.cancel){conf=+d.cancel;draw()}
+ else if(d.cyes)setS(+d.cyes,"Dibatalkan","Pesanan dibatalkan")
+ else if(d.cno){conf=null;draw()}
+ else if(d.done)setS(+d.done,"Selesai","Terima kasih sudah menggunakan ruang")
+ else if(d.again){var b=bk.filter(function(x){return x.id==+d.again})[0];sel={room:b.room,date:null,slot:null,n:b.n,pur:b.pur};go("pesan");toast("Pilih tanggal dan jam baru")}
+ else if(d.reset){bk=[];save();flash=null;toast("Data demo direset");draw()}});
+window.addEventListener("hashchange",function(){go(location.hash.slice(1))});
+go(location.hash.slice(1)||"beranda");
+</script>
+</body>
+</html>
