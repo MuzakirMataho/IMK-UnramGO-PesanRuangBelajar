@@ -88,7 +88,7 @@ cd NAMA-REPO
 | ISI_NAMA_3 | ISI_NIM_3 |
 | ISI_NAMA_4 | ISI_NIM_4 |
 
-**Kelas:** ISI_KELAS  
+**Kelas:** B  
 **Mata kuliah:** Interaksi Manusia Komputer  
 **Program Studi:** Teknik Informatika, Fakultas Teknik, Universitas Mataram
 
