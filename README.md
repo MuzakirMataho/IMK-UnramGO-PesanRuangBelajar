@@ -7,7 +7,7 @@ Prototipe antarmuka (*interface*) sistem informasi **UnramGo**, aplikasi layanan
 
 ## Demo
 
-🔗 **[Buka prototipe](ISI_LINK_GITHUB_PAGES_DI_SINI)**
+🔗 **[Buka prototipe]((https://muzakirmataho.github.io/IMK-UnramGO-PesanRuangBelajar/#beranda))**
 
 Prototipe dirancang untuk layar ponsel, tetapi juga dapat dibuka di komputer.
 
